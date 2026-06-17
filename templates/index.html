@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium real-time tracker for Google BigQuery Release Notes, with search, filters, metrics, and instant Twitter integration.">
+    <title>BigQuery Release Notes Tracker & Tweet Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Background Decorators -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- HEADER / HERO -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="logo-wrapper">
+                        <svg class="bq-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM9 17H7V10H9V17ZM13 17H11V7H13V17ZM17 17H15V13H17V17Z" fill="url(#logo-grad)"/>
+                            <defs>
+                                <linearGradient id="logo-grad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#4285F4"/>
+                                    <stop offset="0.5" stop-color="#34A853"/>
+                                    <stop offset="0.85" stop-color="#FBBC05"/>
+                                    <stop offset="1" stop-color="#EA4335"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 id="app-title">BigQuery Release Hub</h1>
+                        <p class="subtitle">Real-time BigQuery updates tracker and sharing station</p>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="feed-status" id="feed-status-container">
+                        <span class="status-pulse"></span>
+                        <span id="last-updated-text">Checking feed...</span>
+                    </div>
+                    <button id="btn-refresh" class="btn btn-primary" title="Fetch latest release notes">
+                        <svg class="icon icon-spin-target" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4C7.58 4 4.01 7.58 4.01 12C4.01 16.42 7.58 20 12 20C15.73 20 18.84 17.45 19.73 14H17.65C16.83 16.33 14.61 18 12 18C8.69 18 6 15.31 6 12C6 8.69 8.69 6 12 6C13.66 6 15.14 6.69 16.22 7.78L13 11H20V4L17.65 6.35Z" fill="currentColor"/>
+                        </svg>
+                        <span>Refresh Feed</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- STATS GRID -->
+        <section class="stats-grid" id="stats-section">
+            <div class="stat-card glass-panel" id="stat-days">
+                <div class="stat-icon-wrapper blue">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 4H18V2H16V4H8V2H6V4H5C3.89 4 3.01 4.9 3.01 6L3 20C3 21.1 3.89 22 5 22H19C20.1 22 21 21.1 21 20V6C21 4.9 20.1 4 19 4ZM19 20H5V10H19V20ZM19 8H5V6H19V8Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Days Logged</span>
+                    <h3 class="stat-value" id="val-days">-</h3>
+                </div>
+            </div>
+            <div class="stat-card glass-panel" id="stat-features">
+                <div class="stat-icon-wrapper green">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" class="issue-hide" fill="currentColor"/>
+                        <path d="M12 2L1 21H23L12 2ZM13 18H11V16H13V18ZM13 14H11V10H13V14Z" class="issue-show" fill="currentColor" style="display:none;"/>
+                        <!-- Star icon for features -->
+                        <path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Features</span>
+                    <h3 class="stat-value" id="val-features">-</h3>
+                </div>
+            </div>
+            <div class="stat-card glass-panel" id="stat-announcements">
+                <div class="stat-icon-wrapper purple">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H5.17L4 17.17V4H20V16ZM12 5C8.14 5 5 8.14 5 12C5 15.86 8.14 19 12 19C15.86 19 19 15.86 19 12C19 8.14 15.86 5 12 5ZM12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Announcements</span>
+                    <h3 class="stat-value" id="val-announcements">-</h3>
+                </div>
+            </div>
+            <div class="stat-card glass-panel" id="stat-issues">
+                <div class="stat-icon-wrapper red">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Issues & Alerts</span>
+                    <h3 class="stat-value" id="val-issues">-</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTROLS & FILTERING -->
+        <section class="controls-panel glass-panel">
+            <div class="search-box">
+                <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15.5 14H14.71L14.43 13.73C15.44 12.55 16 11.01 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.01 16 12.55 15.44 13.73 14.71L14 14.99V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="currentColor"/>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search updates (e.g. 'Gemini', 'partition', 'billing')..." autocomplete="off">
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label for="filter-type">Type</label>
+                    <select id="filter-type">
+                        <option value="all">All Types</option>
+                        <option value="Feature">Features</option>
+                        <option value="Announcement">Announcements</option>
+                        <option value="Issue">Issues</option>
+                        <option value="Changed">Changed</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="sort-order">Sort Date</label>
+                    <select id="sort-order">
+                        <option value="desc">Newest First</option>
+                        <option value="asc">Oldest First</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN LAYOUT -->
+        <div class="main-layout">
+            <!-- FEED COLUMN -->
+            <main class="feed-column">
+                <div class="feed-header-summary">
+                    <span id="feed-results-count">Showing 0 updates</span>
+                    <button id="btn-clear-filters" class="text-btn" style="display: none;">Clear filters</button>
+                </div>
+
+                <!-- Skeleton Loader -->
+                <div class="skeleton-loader" id="feed-skeleton">
+                    <div class="skeleton-group">
+                        <div class="skeleton-title"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                    <div class="skeleton-group">
+                        <div class="skeleton-title"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+
+                <!-- Error Container -->
+                <div class="error-container glass-panel" id="feed-error" style="display: none;">
+                    <div class="error-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3>Failed to Load Feed</h3>
+                    <p id="error-message">Could not fetch release notes from the server.</p>
+                    <button class="btn btn-secondary" id="btn-error-retry">Try Again</button>
+                </div>
+
+                <!-- Empty Container -->
+                <div class="empty-container glass-panel" id="feed-empty" style="display: none;">
+                    <h3>No matching updates found</h3>
+                    <p>Try refining your search terms or type filter.</p>
+                    <button class="btn btn-secondary" id="btn-clear-search">Reset Search</button>
+                </div>
+
+                <!-- Feed Updates Content -->
+                <div id="feed-content" class="feed-content"></div>
+            </main>
+
+            <!-- SIDEBAR COLUMN (TWEET HUB) -->
+            <aside class="sidebar-column">
+                <div class="tweet-card-wrapper sticky-sidebar">
+                    <div class="tweet-card glass-panel" id="tweet-station">
+                        <div class="tweet-card-header">
+                            <div class="tweet-header-title">
+                                <svg class="twitter-logo" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- X Logo / Twitter -->
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                </svg>
+                                <h2>Tweet Hub</h2>
+                            </div>
+                            <span class="active-badge" id="tweet-active-badge" style="display: none;">Ready</span>
+                        </div>
+
+                        <!-- Tweet Station Placeholder -->
+                        <div class="tweet-placeholder" id="tweet-placeholder-state">
+                            <div class="placeholder-icon-wrapper">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <h3>Select an Update</h3>
+                            <p>Click any release note in the feed to load it into the Tweet Hub, customize its text, and share it instantly.</p>
+                        </div>
+
+                        <!-- Tweet Station Main UI -->
+                        <div class="tweet-composer" id="tweet-composer-state" style="display: none;">
+                            <div class="selected-meta">
+                                <span class="update-type-pill" id="composer-update-type">Feature</span>
+                                <span class="update-date" id="composer-update-date">June 15, 2026</span>
+                            </div>
+
+                            <div class="composer-body">
+                                <label for="tweet-textarea">Customize your post</label>
+                                <textarea id="tweet-textarea" rows="7" placeholder="What's happening?"></textarea>
+                                
+                                <div class="composer-stats">
+                                    <div class="char-count-wrapper">
+                                        <svg class="progress-ring" width="20" height="20">
+                                            <circle class="progress-ring-bg" stroke="rgba(255, 255, 255, 0.1)" stroke-width="2" fill="transparent" r="8" cx="10" cy="10"/>
+                                            <circle id="progress-ring-bar" class="progress-ring-bar" stroke="#4285F4" stroke-width="2" fill="transparent" r="8" cx="10" cy="10"/>
+                                        </svg>
+                                        <span id="char-count">0 / 280</span>
+                                    </div>
+                                    <span id="char-warning-msg" class="warning-msg" style="display: none;">Exceeds limit</span>
+                                </div>
+                            </div>
+
+                            <div class="composer-actions">
+                                <button id="btn-copy-tweet" class="btn btn-secondary" title="Copy text to clipboard">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M16 1H4C2.9 1 2 1.9 2 3V17H4V3H16V1ZM19 5H8C6.9 5 6 5.9 6 7V21C6 22.1 6.9 23 8 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H8V7H19V21Z" fill="currentColor"/>
+                                    </svg>
+                                    <span>Copy Text</span>
+                                </button>
+                                <button id="btn-send-tweet" class="btn btn-primary btn-tweet">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                    </svg>
+                                    <span>Post to X</span>
+                                </button>
+                            </div>
+
+                            <div class="composer-original-info">
+                                <h4>Original Update Text</h4>
+                                <div id="composer-original-preview"></div>
+                                <a id="composer-original-link" href="#" target="_blank" class="external-link">
+                                    <span>View Official Release Notes</span>
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M19 19H5V5H12V3H5C3.89 3 3 3.9 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V12H19V19ZM14 3V5H17.59L7.76 14.83L9.17 16.24L19 6.41V10H21V3H14Z" fill="currentColor"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
